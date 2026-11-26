@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "source_file": "data\\_requests\\note_d652f9e8\\raw\\note_d652f9e8.txt",
+    "file_name": "note_d652f9e8.txt",
+    "file_type": ".txt",
+    "file_size_bytes": 108,
+    "processed_at": "2026-11-26T19:36:37.291338"
+  },
+  "extraction": {
+    "file_name": "note_d652f9e8.txt",
+    "text": "Patient has hypertension and takes lisinopril. Admitted 2026-10-01 with chest pain. Discharged after 3 days.",
+    "char_count": 108,
+    "encoding_used": "utf-8",
+    "error": null
+  },
+  "cleaning": {
+    "cleaned_text": "Patient has hypertension and takes lisinopril. Admitted 2026-10-01 with chest pain. Discharged after 3 days.",
+    "sentences": [
+      "Patient has hypertension and takes lisinopril.",
+      "Admitted 2026-10-01 with chest pain.",
+      "Discharged after 3 days."
+    ],
+    "sentence_count": 3,
+    "original_length": 108,
+    "cleaned_length": 108,
+    "placeholder_count": 0
+  },
+  "content": {
+    "raw_text": "Patient has hypertension and takes lisinopril. Admitted 2026-10-01 with chest pain. Discharged after 3 days.",
+    "cleaned_text": "Patient has hypertension and takes lisinopril. Admitted 2026-10-01 with chest pain. Discharged after 3 days.",
+    "sentences": [
+      "Patient has hypertension and takes lisinopril.",
+      "Admitted 2026-10-01 with chest pain.",
+      "Discharged after 3 days."
+    ],
+    "sentence_count": 3
+  }
+}

@@ -1,0 +1,91 @@
+# CHARTA — Explainable Clinical AI for Hospital Readmission Risk
+
+A five-layer pipeline that turns a clinical note into a 30-day readmission
+risk score with an explanation, built around biomedical NLP, a patient
+knowledge graph, and a graph neural network.
+
+Based on the M.Sc. dissertation *"An Explainable Clinical AI Framework for
+Hospital Readmission Risk Prediction Using Biomedical NLP, Knowledge Graphs,
+and Graph Neural Networks."* `PDF_ALIGNMENT.md` documents where this
+repository was corrected to match the dissertation exactly (architecture,
+metrics terminology, and removed functionality the report does not claim).
+
+## Pipeline
+
+| Layer | What it does |
+|---|---|
+| 1 | Clinical text cleaning — encoding fixes, abbreviation expansion (40 terms), sentence segmentation |
+| 2 | scispaCy NER (`en_ner_bc5cdr_md`) + MeSH/RxNorm entity linking + ClinicalBERT relation extraction |
+| 3 | Patient knowledge graph (PyTorch Geometric `HeteroData`) — entity/visit/patient nodes, temporal + co-occurrence edges |
+| 4 | `ClinicalGraphSAGE` (2-layer SAGEConv, 768→256→256) + `ReadmissionHead` → risk logit |
+| 5 | L2-norm entity-importance proxy + fixed-template plain-English report |
+
+Reported performance (dissertation, MTSamples with heuristic proxy labels —
+**not** clinically validated outcomes): NER F1 0.777, Entity Linking Acc@1
+0.720, RE Micro-F1 0.671, test AUROC 0.8037, explainability coverage 94.1%.
+
+## Stack
+
+- **Pipeline**: Python, PyTorch, PyTorch Geometric, scispaCy, ClinicalBERT
+- **Backend**: FastAPI (API only, port 8000)
+- **Frontend**: React + TypeScript + Tailwind CSS (Vite), standalone project in `frontend/` (dev server, port 5173)
+- **Prediction history**: MySQL (SQLAlchemy + PyMySQL) — optional, best-effort; `/predict` works without it
+
+## Running it
+
+See **[DEPLOYMENT.md](DEPLOYMENT.md)** — Docker (API + MySQL together) or
+local Python (Windows PowerShell steps included). You need a trained
+checkpoint at `models/best_readmission_model.pt` (see `models/README.md`,
+or run `python make_placeholder.py` for an untrained one to test the
+pipeline end-to-end); without one the API returns `503` and the batch
+pipeline exits with an error, both on purpose rather than failing silently.
+
+Backend and frontend run separately, in two terminals:
+
+```bash
+# Terminal 1 — backend (repo root)
+python -m uvicorn api.main:app --host 0.0.0.0 --port 8000
+
+# Terminal 2 — frontend
+cd frontend
+npm install     # first time only
+npm run dev
+```
+
+Then open http://localhost:5173 — paste a clinical note or upload a `.txt`
+file and click "Run CHARTA" for risk score, risk level, top contributing
+entities, and a generated report. A History tab lists past predictions from
+MySQL, if configured. `/docs` has the OpenAPI schema.
+
+## Batch mode
+
+```bash
+python run_pipeline.py --input data/raw/txt
+```
+
+Runs every layer in sequence over a folder of notes, each layer handing off
+to the next via files on disk (dissertation §3.4), matching `run_layer1.py`
+… `run_layer5.py` if you want to run or test one layer at a time.
+
+## Tests
+
+```bash
+pytest
+```
+
+Unit tests per layer in `tests/`, with sample notes in `tests/sample_data/`.
+
+## Repository layout
+
+```
+src/layer1..layer5/   pipeline stages (see table above)
+src/shared/           shared constants/schema/utils
+api/                  FastAPI app (single-note inference + MySQL history)
+api/db.py             SQLAlchemy models + best-effort prediction persistence
+frontend/             React + TypeScript + Tailwind app (separate Node project, own terminal)
+run_layer*.py          run one layer standalone
+run_pipeline.py        run all five layers over a folder
+make_placeholder.py    untrained-weights checkpoint, for testing without a trained model
+scripts/               dataset prep (MTSamples, OpenI)
+tests/                 pytest suite
+```

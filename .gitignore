@@ -1,0 +1,16 @@
+venv/
+data/openI/
+data/openI_processed/
+data/openI_extracted/
+data/openI_graphs/
+data/bc5cdr/
+data/ncbi_disease/
+data/synthetic_explanations.json
+models/*
+!models/README.md
+logs/
+*.pt
+*.bin
+*.safetensors
+__pycache__/
+.pytest_cache/

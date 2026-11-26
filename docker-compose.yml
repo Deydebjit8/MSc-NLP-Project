@@ -1,0 +1,51 @@
+services:
+  charta:
+    build: .
+    container_name: charta-clinical-risk
+    environment:
+      MODEL_CHECKPOINT: models/best_readmission_model.pt
+      INPUT_DIR: data/raw/txt
+    volumes:
+      - ./data:/app/CHARTA/data
+      - ./models:/app/CHARTA/models:ro
+    restart: "no"
+
+  mysql:
+    image: mysql:8.0
+    container_name: charta-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: charta_root
+      MYSQL_DATABASE: charta
+      MYSQL_USER: charta
+      MYSQL_PASSWORD: charta
+    volumes:
+      - charta-mysql-data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-pcharta_root"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: charta-api
+    working_dir: /app/CHARTA
+    entrypoint: []
+    command: ["python", "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      DATABASE_URL: mysql+pymysql://charta:charta@mysql:3306/charta
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/CHARTA/data
+      - ./models:/app/CHARTA/models:ro
+    restart: "no"
+
+volumes:
+  charta-mysql-data:
