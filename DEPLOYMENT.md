@@ -64,13 +64,13 @@ it's bind-mounted read-only into both containers.
 
 ### Supported versions
 
-- **Python 3.11-3.13** for the current documented dependency set. Python 3.14/3.15 are not supported by this repository's current scispaCy/model stack. spaCy itself has newer Python 3.15 wheels, but that alone does not make the full biomedical NLP dependency set compatible. Check with `python check_env.py`.
+- **Python 3.11-3.13** is the documented local range for this repository. Python 3.15 is not verified for the full dependency stack: spaCy 3.8.18 publishes CPython 3.15 wheels, but `nmslib-metabrainz` 2.1.3 publishes prebuilt wheels only through CPython 3.12. A Python 3.15 setup would need a compatible build or replacement for that compiled dependency, followed by full runtime tests. Check with `python check_env.py`.
 - **Node.js 20.19+** (22 LTS or 26 fine).
 - **MariaDB 10.4+** (XAMPP's 10.4.32 OK) or MySQL 8. Run `setup_mariadb.sql` once; default `DATABASE_URL` is `mysql+pymysql://charta:charta@localhost:3306/charta`.
 
 ### 1. Python version matters
 
-Use **Python 3.11-3.13**. The current scispaCy release metadata restricts its supported Python range to below 3.13, and this repository uses an older scispaCy/model combination installed with `--no-deps`. Do not infer full-stack Python 3.15 support from spaCy's newer wheels alone. Check what's installed with `py --list` and select 3.11-3.13; otherwise install one from python.org.
+Use **Python 3.11-3.13**, as documented for this repository. The project installs `scispacy==0.5.5` and its matching 0.5.4 model with `--no-deps` to retain the documented spaCy 3.8 setup. `nmslib-metabrainz` 2.1.3 has prebuilt wheels through CPython 3.12; Python 3.13 may require a source build depending on your platform. Python 3.15 is not verified because this compiled dependency has no published CPython 3.15 wheel. Check what's installed with `py --list` and select a documented version; otherwise install one from python.org.
 
 ```powershell
 py -3.11 -m venv venv
