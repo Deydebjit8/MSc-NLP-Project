@@ -31,6 +31,12 @@ Reported performance (dissertation, MTSamples with heuristic proxy labels —
 - **Frontend**: React + TypeScript + Tailwind CSS (Vite), standalone project in `frontend/` (dev server, port 5173)
 - **Prediction history**: MySQL (SQLAlchemy + PyMySQL) — optional, best-effort; `/predict` works without it
 
+## Runtime compatibility
+
+- The documented local Python range for this repository's current dependency set is **Python 3.11–3.13**.
+- **Python 3.15 is not currently supported by this CHARTA environment.** Although spaCy itself now publishes Python 3.15 wheels, the current scispaCy package metadata and the repository's pinned scispaCy/model combination do not establish Python 3.15 compatibility. A migration needs a compatible biomedical NLP dependency set and a full runtime test.
+- See [DEPLOYMENT.md](DEPLOYMENT.md) for the supported setup and dependency-install order.
+
 ## Running it
 
 See **[DEPLOYMENT.md](DEPLOYMENT.md)** — Docker (API + MySQL together) or
