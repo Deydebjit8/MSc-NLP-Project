@@ -33,9 +33,8 @@ Reported performance (dissertation, MTSamples with heuristic proxy labels —
 
 ## Runtime compatibility
 
-- The documented local Python range for this repository's current dependency set is **Python 3.11–3.13**.
-- **Python 3.15 is not currently supported by this CHARTA environment.** Although spaCy itself now publishes Python 3.15 wheels, the current scispaCy package metadata and the repository's pinned scispaCy/model combination do not establish Python 3.15 compatibility. A migration needs a compatible biomedical NLP dependency set and a full runtime test.
-- See [DEPLOYMENT.md](DEPLOYMENT.md) for the supported setup and dependency-install order.
+- The repository's documented local range is **Python 3.11–3.13**; follow the installation order in [DEPLOYMENT.md](DEPLOYMENT.md).
+- **Python 3.15 is not currently supported or verified for the full CHARTA stack.** spaCy 3.8.18 now publishes CPython 3.15 wheels, but the project's compiled `nmslib-metabrainz` dependency (2.1.3) publishes wheels only through CPython 3.12. Python 3.15 would require a compatible build or replacement for that dependency, followed by full installation and runtime testing.
 
 ## Running it
 
