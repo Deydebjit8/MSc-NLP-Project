@@ -64,16 +64,13 @@ it's bind-mounted read-only into both containers.
 
 ### Supported versions
 
-- **Python 3.10-3.13**. 3.14+ (incl. 3.15) unsupported: no spaCy wheels. Check with `python check_env.py`.
+- **Python 3.11-3.13** for the current documented dependency set. Python 3.14/3.15 are not supported by this repository's current scispaCy/model stack. spaCy itself has newer Python 3.15 wheels, but that alone does not make the full biomedical NLP dependency set compatible. Check with `python check_env.py`.
 - **Node.js 20.19+** (22 LTS or 26 fine).
 - **MariaDB 10.4+** (XAMPP's 10.4.32 OK) or MySQL 8. Run `setup_mariadb.sql` once; default `DATABASE_URL` is `mysql+pymysql://charta:charta@localhost:3306/charta`.
 
 ### 1. Python version matters
 
-Use **Python 3.11-3.13**. Python 3.14 has no prebuilt wheels for `spacy`/`thinc`/`blis`
-yet, which fails the scispaCy install with Cython/numpy build errors. Check
-what's installed with `py --list` and pick 3.11-3.13 if present; otherwise install
-it from python.org.
+Use **Python 3.11-3.13**. The current scispaCy release metadata restricts its supported Python range to below 3.13, and this repository uses an older scispaCy/model combination installed with `--no-deps`. Do not infer full-stack Python 3.15 support from spaCy's newer wheels alone. Check what's installed with `py --list` and select 3.11-3.13; otherwise install one from python.org.
 
 ```powershell
 py -3.11 -m venv venv
