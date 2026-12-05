@@ -1,5 +1,7 @@
 # CHARTA — Explainable Clinical AI for Hospital Readmission Risk
 
+**CHARTA** stands for Clinical Healthcare AI Readmission Tracking and Assessment Framework.
+
 A five-layer pipeline that turns a clinical note into a 30-day readmission
 risk score with an explanation, built around biomedical NLP, a patient
 knowledge graph, and a graph neural network.
