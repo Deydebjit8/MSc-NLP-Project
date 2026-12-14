@@ -12,6 +12,15 @@ and Graph Neural Networks."* `PDF_ALIGNMENT.md` documents where this
 repository was corrected to match the dissertation exactly (architecture,
 metrics terminology, and removed functionality the report does not claim).
 
+| | |
+|---|---|
+| **Authors** | Debjit Dey, Shirshendu Sen |
+| **Supervisor** | Sri Prabin Subba |
+| **Institution** | Asutosh College, University of Calcutta (M.Sc. Computer Science) |
+| **Period** | February 2026 – June 2026 |
+
+> **Research prototype, not a clinical tool.** CHARTA is an academic project. Its readmission labels are heuristic proxies, so the results below are not clinically validated outcomes. Do not use it for patient care or clinical decisions. See [Limitations](#limitations).
+
 ## Pipeline
 
 | Layer | What it does |
@@ -22,9 +31,17 @@ metrics terminology, and removed functionality the report does not claim).
 | 4 | `ClinicalGraphSAGE` (2-layer SAGEConv, 768→256→256) + `ReadmissionHead` → risk logit |
 | 5 | L2-norm entity-importance proxy + fixed-template plain-English report |
 
-Reported performance (dissertation, MTSamples with heuristic proxy labels —
-**not** clinically validated outcomes): NER F1 0.777, Entity Linking Acc@1
-0.720, RE Micro-F1 0.671, test AUROC 0.8037, explainability coverage 94.1%.
+## Reported results
+
+From the dissertation. Each metric was measured on a different evaluation setup, so do not read them as one benchmark.
+
+| Component | Result | Evaluation setup |
+|---|---:|---|
+| Named entity recognition | F1 0.777 | NCBI Disease |
+| Relation extraction | Micro-F1 0.671 | BC5CDR |
+| Entity linking | Acc@1 0.720 | Manual check, n = 40 |
+| Readmission prediction | Test AUROC 0.8037 | MTSamples, heuristic proxy labels |
+| Explanation coverage | 94.1% | Reports with at least 3 named clinical entities |
 
 ## Stack
 
@@ -96,3 +113,15 @@ make_placeholder.py    untrained-weights checkpoint, for testing without a train
 scripts/               dataset prep (MTSamples, OpenI)
 tests/                 pytest suite
 ```
+
+## Limitations
+
+- MTSamples has no verified hospital readmission outcomes. The readmission labels come from heuristics over document metadata, so the AUROC measures agreement with those proxy labels, not real patient outcomes.
+- The data are open-access (MTSamples, and OpenI IU-XRay for dataset preparation), not hospital records.
+- Explanations are an L2-norm entity-importance proxy plus a fixed text template. They are not causal explanations.
+- A placeholder checkpoint (`make_placeholder.py`) has untrained weights and exists only to test the pipeline. It is not a trained model.
+- Not validated for clinical use.
+
+## License
+
+No license file has been added yet, so all rights remain with the authors.
